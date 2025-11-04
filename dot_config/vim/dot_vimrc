@@ -1,0 +1,68 @@
+" ~/.config/vim/.vimrc
+" Vim configuration - managed by chezmoi
+
+" Disable compatibility with old vi
+set nocompatible
+
+" Encoding
+set encoding=utf-8
+set fileencoding=utf-8
+
+" Display
+set number                  " Show line numbers
+set relativenumber         " Show relative line numbers
+set textwidth=100          " Wrap text at 100 characters
+set colorcolumn=100        " Show column at 100
+set cursorline             " Highlight current line
+set cmdheight=2            " Command line height
+syntax on                  " Enable syntax highlighting
+
+" Indentation
+set autoindent             " Auto-indent new lines
+set smartindent            " Smart indentation
+set expandtab              " Use spaces instead of tabs
+set tabstop=4              " Tab size
+set shiftwidth=4           " Indentation size
+set softtabstop=4
+
+" Search
+set incsearch              " Incremental search
+set ignorecase             " Ignore case in search
+set smartcase              " Smart case search
+set hlsearch               " Highlight search results
+
+" Behavior
+set backspace=indent,eol,start  " Fix backspace
+set clipboard=unnamedplus  " Use system clipboard
+set mouse=a                " Enable mouse support
+set history=1000           " Command history
+
+" Backup and swap
+set nobackup               " No backup files
+set noswapfile             " No swap files
+set undodir=~/.vim/undo    " Undo directory
+set undofile               " Persistent undo
+
+" Folding
+set foldenable
+set foldmethod=indent
+set foldlevel=99
+
+" Status line
+set laststatus=2
+set statusline=%<%f\ %h%m%r%=%l,%c\ %P
+
+" Keymaps
+let mapleader = " "
+nnoremap <leader>w :w<CR>
+nnoremap <leader>q :q<CR>
+nnoremap <leader>e :e<CR>
+
+" Clear search highlight
+nnoremap <Esc><Esc> :noh<CR>
+
+" Navigation
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l

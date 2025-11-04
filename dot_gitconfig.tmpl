@@ -1,0 +1,65 @@
+# ~/.gitconfig
+# Git configuration - managed by chezmoi
+
+[user]
+    name = Your Name
+    email = {{ .email }}
+
+[core]
+    editor = vim
+    autocrlf = input
+    safecrlf = false
+
+[pull]
+    rebase = false
+
+[push]
+    default = current
+
+[fetch]
+    prune = true
+
+[branch]
+    autosetuprebase = always
+
+[alias]
+    # View aliases
+    st = status
+    ci = commit
+    co = checkout
+    br = branch
+    unstage = reset HEAD --
+    last = log -1 HEAD
+    visual = log --graph --oneline --all
+
+    # Convenience
+    amend = commit --amend --no-edit
+    undo = reset --soft HEAD~1
+
+    # Diff aliases
+    diff-staged = diff --cached
+
+[color]
+    ui = true
+    branch = true
+    status = true
+    diff = true
+
+[status]
+    showUntrackedFiles = all
+
+# Include local machine-specific configurations
+[include]
+    path = ~/.gitconfig.local
+
+# GitHub-specific (if you have SSH key setup)
+[url "git@github.com:"]
+    insteadOf = https://github.com/
+
+{{ if eq .machine_type "work" }}
+# Work machine specific settings
+# Add any work-specific git configurations here
+{{ else if eq .machine_type "personal" }}
+# Personal machine specific settings
+# Add any personal-specific git configurations here
+{{ end }}

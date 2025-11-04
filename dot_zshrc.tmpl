@@ -1,0 +1,75 @@
+# ~/.zshrc
+# Zsh configuration - managed by chezmoi
+
+# Set up history
+HISTFILE=~/.histfile
+HISTSIZE=10000
+SAVEHIST=10000
+setopt SHARE_HISTORY
+setopt INC_APPEND_HISTORY
+
+# Enable command auto-completion
+autoload -Uz compinit
+compinit
+
+# Set editor
+export EDITOR=vim
+
+# Prompt
+PROMPT='%n@%m:%~%# '
+
+# Aliases
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias cp='cp -i'
+alias mv='mv -i'
+alias rm='rm -i'
+
+# Docker aliases
+alias dc='docker-compose'
+alias d='docker'
+
+# Git aliases
+alias g='git'
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+alias gl='git log'
+
+# Load machine-specific environment variables
+if [ -f ~/.local/secrets/.env.common ]; then
+    source ~/.local/secrets/.env.common
+fi
+
+if [ -f ~/.local/secrets/.env.work ]; then
+    source ~/.local/secrets/.env.work
+fi
+
+if [ -f ~/.local/secrets/.env.personal ]; then
+    source ~/.local/secrets/.env.personal
+fi
+
+# Load local zshrc (for machine-specific overrides)
+if [ -f ~/.zshrc.local ]; then
+    source ~/.zshrc.local
+fi
+
+{{ if eq .os "macos" }}
+# macOS specific settings
+export PATH="/usr/local/bin:$PATH"
+
+# Homebrew completion
+if type brew &>/dev/null; then
+  FPATH=$(brew --prefix)/share/zsh/site-functions:$FPATH
+  autoload -Uz compinit
+  compinit
+fi
+{{ else if eq .os "linux" }}
+# Linux specific settings
+# Add any Linux-specific configurations here
+{{ end }}
+
+# Custom functions
+# Add your custom shell functions below

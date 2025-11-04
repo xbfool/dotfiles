@@ -1,0 +1,36 @@
+# chezmoi configuration template
+# This file detects OS and machine type to apply correct configs
+
+[data]
+  # OS detection
+{{ if eq .chezmoi.os "darwin" }}
+  os = "macos"
+{{ else if eq .chezmoi.os "linux" }}
+  os = "linux"
+{{ else if eq .chezmoi.os "windows" }}
+  os = "windows"
+{{ end }}
+
+  # Machine type detection (customize based on hostname)
+{{ if contains .chezmoi.hostname "work" }}
+  machine_type = "work"
+  email = "your-work@company.com"
+  github_user = "your-work-github"
+{{ else if contains .chezmoi.hostname "personal" }}
+  machine_type = "personal"
+  email = "your-personal@email.com"
+  github_user = "your-personal-github"
+{{ else }}
+  machine_type = "unknown"
+  email = "default@email.com"
+  github_user = "your-github"
+{{ end }}
+
+# chezmoi behavior
+[encrypt "age"]
+  identity = "~/.config/chezmoi/key.txt"
+  recipient = "age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+[git]
+  autoCommit = false
+  autoPush = false

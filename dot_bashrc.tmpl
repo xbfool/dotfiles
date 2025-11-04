@@ -1,0 +1,99 @@
+# ~/.bashrc
+# Bash configuration - managed by chezmoi
+
+# If not running interactively, don't do anything
+case $- in
+    *i*) ;;
+      *) return;;
+esac
+
+# History settings
+HISTCONTROL=ignoredups:ignorespace
+HISTSIZE=1000
+HISTFILESIZE=2000
+shopt -s histappend
+shopt -s checkwinsize
+
+# Make less more friendly
+[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+
+# Set variable identifying the chroot you work in
+if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
+    debian_chroot=$(cat /etc/debian_chroot)
+fi
+
+# Set prompt
+PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+
+# Enable color support
+if [ -x /usr/bin/dircolors ]; then
+    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
+    alias ls='ls --color=auto'
+    alias grep='grep --color=auto'
+fi
+
+# Aliases
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias cp='cp -i'
+alias mv='mv -i'
+alias rm='rm -i'
+
+# enable programmable completion features
+if ! shopt -oq posix; then
+  if [ -f /usr/share/bash-completion/bash_completion ]; then
+    . /usr/share/bash-completion/bash_completion
+  elif [ -f /etc/bash_completion ]; then
+    . /etc/bash_completion
+  fi
+fi
+
+# Load machine-specific environment variables
+if [ -f ~/.local/secrets/.env.common ]; then
+    source ~/.local/secrets/.env.common
+fi
+
+if [ -f ~/.local/secrets/.env.work ]; then
+    source ~/.local/secrets/.env.work
+fi
+
+if [ -f ~/.local/secrets/.env.personal ]; then
+    source ~/.local/secrets/.env.personal
+fi
+
+# Load local bashrc (for machine-specific overrides)
+if [ -f ~/.bashrc.local ]; then
+    source ~/.bashrc.local
+fi
+
+{{ if eq .os "macos" }}
+# macOS specific settings
+export PATH="/usr/local/bin:$PATH"
+# Homebrew
+if [ -f $(brew --prefix)/etc/bash_completion ]; then
+    . $(brew --prefix)/etc/bash_completion
+fi
+{{ else if eq .os "linux" }}
+# Linux specific settings
+# Add any Linux-specific configurations here
+{{ end }}
+
+# Custom functions and configurations
+# Add your custom shell functions and configurations below
+
+# Docker convenience functions
+alias dc='docker-compose'
+alias d='docker'
+
+# Git convenience functions
+alias g='git'
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+alias gl='git log'
+
+# Development tools
+export EDITOR=vim
+export PAGER=less
